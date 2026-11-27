@@ -1,7 +1,7 @@
 %global resolver_api_ver 1.9.16
 
 Name:		maven-components
-Version:	3.10.1
+Version:	3.10.2
 Release:	1
 Summary:	Maven and Resolver jars as system Maven artifacts
 Group:		Development/Java
@@ -17,8 +17,8 @@ Source1:	https://github.com/apache/maven-resolver/archive/refs/tags/maven-resolv
 BuildRequires:	python
 BuildRequires:	sysjar
 BuildRequires:	java-current-devel
-BuildRequires:	maven >= 1:3.10.1-1
-Requires:	maven >= 1:3.10.1-1
+BuildRequires:	maven >= 1:3.10.2-1
+Requires:	maven >= 1:3.10.2-1
 # guice, jcl-over-slf4j and plexus-component-annotations inherit these
 # parents. The jar packages do not ship the parent POMs.
 Requires:	mvn(com.google.inject:guice-parent:pom::)
@@ -30,7 +30,7 @@ Index of the jars in the maven package. One record per Maven coordinate
 under /usr/share/sysjar, pointing at the jar Maven already ships. Plugins
 can compile against maven-core, the plugin API and Resolver without a
 second copy of those jars. maven-resolver-api %{resolver_api_ver} is
-compiled from that tag and installed beside the 2.0.24 API jar.
+compiled from that tag and installed beside the 2.0.26 API jar.
 
 %prep
 %setup -q -T -c -n %{name}-%{version} -a 1
@@ -86,7 +86,7 @@ sysjar install --buildroot %{buildroot} \
 /bin/cp -a "$saved" "$index"
 rm -f "$saved"
 sed -i "s|/usr/share/sysjar/index/${group}/${artifact}\\.sysjar|/usr/share/sysjar/index/${group}/${artifact}-%{resolver_api_ver}.sysjar|" .mfiles-resolver-1916
-grep -F -q '"version": "2.0.24"' "$index"
+grep -F -q '"version": "2.0.26"' "$index"
 grep -F -q '"version": "%{resolver_api_ver}"' "%{buildroot}/usr/share/sysjar/index/${group}/${artifact}-%{resolver_api_ver}.sysjar"
 while IFS= read -r line; do
 	grep -qxF -- "$line" %{_builddir}/maven-components.files || printf '%s\n' "$line" >> %{_builddir}/maven-components.files

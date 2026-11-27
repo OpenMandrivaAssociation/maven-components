@@ -50,8 +50,8 @@ KNOWN = {
 }
 
 EXPECTED = {
-    "org.apache.maven": "3.10.1",
-    "org.apache.maven.resolver": "2.0.24",
+    "org.apache.maven": "3.10.2",
+    "org.apache.maven.resolver": "2.0.26",
 }
 
 
